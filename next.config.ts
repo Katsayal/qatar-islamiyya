@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   // Dev only: let phones on the local network (e.g. http://192.168.x.x:3000) load the dev scripts, so client JS runs there.
   allowedDevOrigins: ["192.168.*.*", "172.*.*.*", "10.*.*.*"],
   experimental: {
+    agentUpgrade: "security",
     // Largest upload is a document (max 5 MB) + multipart overhead. Netlify's own request limit is ~6 MB.
     serverActions: { bodySizeLimit: "6mb" },
     // Dev "instant navigation" checks only for pages that export `instant` (the busy pages with a loading skeleton).
