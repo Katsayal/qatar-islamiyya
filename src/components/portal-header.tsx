@@ -5,6 +5,7 @@ import { NavLink } from "./nav-link";
 import { logout } from "@/app/login/actions";
 import type { Profile } from "@/lib/auth";
 import { menuFor } from "./portal-menu";
+import { roleLabel } from "@/lib/people";
 
 export function PortalHeader({ profile }: { profile: Profile }) {
   const menu = menuFor(profile);
@@ -17,8 +18,7 @@ export function PortalHeader({ profile }: { profile: Profile }) {
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-semibold">{profile.full_name}</span>
             <span className="block text-xs capitalize text-white/70">
-              {profile.role}
-              {profile.is_owner && " · owner"}
+              {profile.is_owner ? roleLabel(profile).toLowerCase() : profile.role}
             </span>
           </span>
         </Link>

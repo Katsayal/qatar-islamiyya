@@ -7,6 +7,8 @@ import { changeOwnPassword, saveOwnPhone } from "./actions";
 import { PhoneForm } from "./phone-form";
 import { loginLabel } from "@/lib/login-id";
 import { FreshOnVisit } from "@/components/fresh-on-visit";
+import { OwnerDisplayForm } from "../accounts/owner-display-form";
+import { roleLabel } from "@/lib/people";
 
 // Navigations here must show the loading skeleton at once (checked in dev).
 export const instant = true;
@@ -17,7 +19,7 @@ export default async function MyAccountPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   const { data: mine } = await supabase.from("profiles").select("phone").eq("id", me.id).single();
-  const role = me.is_owner ? "Owner" : me.role === "teacher" ? "Teacher" : "Staff";
+  const role = roleLabel(me);
 
   return (
     <FreshOnVisit>
@@ -32,6 +34,9 @@ export default async function MyAccountPage() {
             <div className="min-w-0">
               <p className="truncate font-semibold">{me.full_name}</p>
               <StatusBadge tone="good">{role}</StatusBadge>
+              {me.is_owner && (
+                <OwnerDisplayForm userId={me.id} current={me.owner_display_role} />
+              )}
             </div>
           </div>
           <dl className="grid grid-cols-3 gap-2 p-4 text-sm">

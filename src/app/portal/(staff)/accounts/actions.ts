@@ -122,6 +122,7 @@ export async function createStudentLoginsBatch(_prev: BatchResult, formData: For
 
 // The add form's role choice. "owner" = role staff + is_owner (the profiles check requires it).
 const accountRole = z.enum(["teacher", "staff", "owner"]);
+const ownerDisplayRole = z.enum(["owner", "staff"]);
 const asProfile = (r: z.infer<typeof accountRole>) => ({ role: r === "teacher" ? "teacher" : "staff", is_owner: r === "owner" });
 
 export async function createStaffAccount(_prev: Result, formData: FormData): Promise<Result> {
@@ -193,6 +194,35 @@ export async function changeRole(_prev: Result, formData: FormData): Promise<Res
 
   revalidatePath("/portal/accounts/staff");
   return done("Role changed.");
+}
+
+// Owner display preference only; the real role and owner flag are never changed here.
+export async function setOwnerDisplayRole(_prev: Result, formData: FormData): Promise<Result> {
+  await requireOwner();
+  const parsed = z.object({
+    userId: z.string().uuid(),
+    owner_display_role: ownerDisplayRole,
+  }).safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail("Choose Owner or Staff.");
+
+  const supabase = await createClient();
+  const { data: target, error: lookupError } = await supabase
+    .from("profiles")
+    .select("role, is_owner")
+    .eq("id", parsed.data.userId)
+    .maybeSingle();
+  if (lookupError) return fail("Could not verify the account.");
+  if (!target || target.role !== "staff" || !target.is_owner) return fail("Only an owner account can use this setting.");
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({ owner_display_role: parsed.data.owner_display_role })
+    .eq("id", parsed.data.userId);
+  if (error) return fail("Could not save the display preference.");
+
+  revalidatePath("/portal/accounts/staff");
+  revalidatePath("/portal/account");
+  return done("Display preference saved.");
 }
 
 export async function resetPassword(_prev: Result, formData: FormData): Promise<Result> {

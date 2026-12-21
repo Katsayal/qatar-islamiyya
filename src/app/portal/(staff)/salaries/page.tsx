@@ -11,6 +11,7 @@ import { controlClass, SearchField } from "@/components/form-parts";
 import { PickerForm } from "@/components/picker-form";
 import { StatusBadge } from "@/components/status-badge";
 import { FreshOnVisit } from "@/components/fresh-on-visit";
+import { roleLabel } from "@/lib/people";
 
 // Navigations here must show the loading skeleton at once (checked in dev).
 export const instant = true;
@@ -52,7 +53,7 @@ export default async function SalariesPage({ searchParams }: { searchParams: Pro
   const supabase = await createClient();
 
   const [{ data: people }, { data: rates }, { data: records }] = await Promise.all([
-    supabase.from("profiles").select("id, full_name, role, is_owner, active").in("role", ["teacher", "staff"]).eq("hidden", false).order("full_name"),
+    supabase.from("profiles").select("id, full_name, role, is_owner, owner_display_role, active").in("role", ["teacher", "staff"]).eq("hidden", false).order("full_name"),
     supabase.from("salary_rates").select("profile_id, monthly_amount"),
     supabase.from("salary_months").select("*").eq("month", monthDate),
   ]);
@@ -128,7 +129,7 @@ export default async function SalariesPage({ searchParams }: { searchParams: Pro
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{p.full_name}</span>
                     <span className="text-sm capitalize text-muted-foreground">
-                      {p.role}{p.is_owner && " · owner"}{!p.active && " · disabled"}
+                      {roleLabel(p).toLowerCase()}{!p.active && " · disabled"}
                     </span>
                   </span>
                   <span className="shrink-0 text-end text-sm">

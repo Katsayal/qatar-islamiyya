@@ -49,6 +49,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_on: string
@@ -104,6 +105,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           blood_group?: string | null
@@ -185,6 +187,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           att_date?: string
           created_at?: string
@@ -252,6 +255,7 @@ export type Database = {
           summary: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -304,6 +308,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           created_at?: string
@@ -357,6 +362,7 @@ export type Database = {
           created_at: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -398,6 +404,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -445,6 +452,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handled?: boolean
@@ -485,6 +493,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -532,6 +541,7 @@ export type Database = {
           uploaded_by: string | null
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -583,6 +593,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           created_at?: string
@@ -653,6 +664,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -705,6 +717,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           absent?: boolean
           class_id: string
@@ -798,6 +811,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           days: number
@@ -836,6 +850,7 @@ export type Database = {
           updated_by: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           file_path: string
@@ -903,6 +918,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           audience: string
           author_id?: string | null
@@ -954,11 +970,13 @@ export type Database = {
           hidden: boolean
           id: string
           is_owner: boolean
+          owner_display_role: string
           phone: string | null
           role: string
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -966,6 +984,7 @@ export type Database = {
           hidden?: boolean
           id: string
           is_owner?: boolean
+          owner_display_role?: string
           phone?: string | null
           role: string
           updated_at?: string | null
@@ -978,6 +997,7 @@ export type Database = {
           hidden?: boolean
           id?: string
           is_owner?: boolean
+          owner_display_role?: string
           phone?: string | null
           role?: string
           updated_at?: string | null
@@ -1003,6 +1023,7 @@ export type Database = {
           page: number
           surah: number
         }
+        ComputedFields: never
         Insert: {
           ayah: number
           end_line: number
@@ -1034,6 +1055,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -1098,6 +1120,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_due: number
           amount_paid?: number
@@ -1147,6 +1170,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           monthly_amount: number
@@ -1189,6 +1213,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           account_name?: string | null
           account_number?: string | null
@@ -1232,6 +1257,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_due?: number
           amount_paid?: number
@@ -1309,6 +1335,7 @@ export type Database = {
           updated_by: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           admission_no: string
@@ -1400,6 +1427,7 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           academic_year_id: string
           created_at?: string
@@ -1450,26 +1478,29 @@ export type Database = {
           total_lines: number
         }[]
       }
-      is_member: { Args: never; Returns: boolean }
-      is_owner: { Args: never; Returns: boolean }
-      is_staff: { Args: never; Returns: boolean }
+      is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
       log_action: {
         Args: { p_row: string; p_summary: string; p_table: string }
         Returns: undefined
       }
-      my_class_teacher_names: { Args: never; Returns: string[] }
+      my_class_teacher_names: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       my_juz_progress: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           done_ayahs: number
           juz: number
           total_ayahs: number
         }[]
       }
-      my_student_id: { Args: never; Returns: string }
+      my_student_id: { Args: Record<PropertyKey, never>; Returns: string }
       set_my_phone: { Args: { p_phone: string }; Returns: undefined }
       student_notes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           medical_notes: string

@@ -5,6 +5,7 @@ import { RateForm } from "./rate-form";
 import { controlClass, SearchField } from "@/components/form-parts";
 import { PickerForm } from "@/components/picker-form";
 import { FreshOnVisit } from "@/components/fresh-on-visit";
+import { roleLabel } from "@/lib/people";
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 const input = controlClass;
@@ -18,7 +19,7 @@ export default async function SalaryRatesPage({ searchParams }: { searchParams: 
   const supabase = await createClient();
 
   const [{ data: people }, { data: rates }] = await Promise.all([
-    supabase.from("profiles").select("id, full_name, role, is_owner, active").in("role", ["teacher", "staff"]).eq("hidden", false).order("full_name"),
+    supabase.from("profiles").select("id, full_name, role, is_owner, owner_display_role, active").in("role", ["teacher", "staff"]).eq("hidden", false).order("full_name"),
     supabase.from("salary_rates").select("profile_id, monthly_amount"),
   ]);
   const rate = new Map((rates ?? []).map((r) => [r.profile_id, r.monthly_amount]));
@@ -50,7 +51,7 @@ export default async function SalaryRatesPage({ searchParams }: { searchParams: 
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{p.full_name}</span>
                     <span className="text-sm capitalize text-muted-foreground">
-                      {p.role}{p.is_owner && " · owner"}{!p.active && " · disabled"}
+                      {roleLabel(p).toLowerCase()}{!p.active && " · disabled"}
                     </span>
                   </span>
                   <span className={`shrink-0 text-sm ${rate.has(p.id) ? "font-medium" : "text-muted-foreground"}`}>

@@ -9,6 +9,7 @@ export type Profile = {
   full_name: string;
   role: Role;
   is_owner: boolean;
+  owner_display_role: "owner" | "staff";
 };
 
 export { admissionToEmail } from "@/lib/login-id";
@@ -26,7 +27,7 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, full_name, role, is_owner, active")
+    .select("id, full_name, role, is_owner, owner_display_role, active")
     .eq("id", userId)
     .maybeSingle();
   if (!profile || !profile.active) return null;
@@ -36,6 +37,7 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
     full_name: profile.full_name,
     role: profile.role as Role,
     is_owner: profile.is_owner,
+    owner_display_role: profile.owner_display_role === "staff" ? "staff" : "owner",
   };
 });
 

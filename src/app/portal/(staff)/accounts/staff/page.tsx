@@ -13,6 +13,8 @@ import { controlClass, SearchField } from "@/components/form-parts";
 import { PickerForm } from "@/components/picker-form";
 import { StatusBadge } from "@/components/status-badge";
 import { FreshOnVisit } from "@/components/fresh-on-visit";
+import { OwnerDisplayForm } from "../owner-display-form";
+import { roleLabel } from "@/lib/people";
 
 // Navigations here must show the loading skeleton at once (checked in dev).
 export const instant = true;
@@ -43,7 +45,7 @@ export default async function StaffAccountsPage({ searchParams }: { searchParams
   const supabase = await createClient();
   let query = supabase
     .from("profiles")
-    .select("id, full_name, role, is_owner, active, phone, class_teachers(classes(name))")
+    .select("id, full_name, role, is_owner, owner_display_role, active, phone, class_teachers(classes(name))")
     .in("role", role === "all" ? ["teacher", "staff"] : [role])
     .eq("hidden", false)
     .order("full_name");
@@ -95,7 +97,7 @@ export default async function StaffAccountsPage({ searchParams }: { searchParams
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
                       <StatusBadge tone={p.role === "teacher" ? "muted" : "good"}>
-                        {p.is_owner ? "Owner" : p.role === "teacher" ? "Teacher" : "Staff"}
+                        {roleLabel(p)}
                       </StatusBadge>
                       {!p.active && <StatusBadge tone="bad">Disabled</StatusBadge>}
                     </span>
@@ -108,6 +110,12 @@ export default async function StaffAccountsPage({ searchParams }: { searchParams
                     )}
                     {p.role === "teacher" && (
                       <p className="text-sm text-muted-foreground">{classes ? `Teaches: ${classes}` : "No classes assigned yet."}</p>
+                    )}
+                    {me.is_owner && p.is_owner && (
+                      <OwnerDisplayForm
+                        userId={p.id}
+                        current={p.owner_display_role === "staff" ? "staff" : "owner"}
+                      />
                     )}
                     {me.is_owner && p.id !== me.id && (
                       <RoleForm
