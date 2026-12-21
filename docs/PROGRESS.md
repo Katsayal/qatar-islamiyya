@@ -6,7 +6,7 @@
 ## Current status
 - **Project:** Public English/Arabic website and staff, teacher, and student portals for Madrasatu Hajiya Hindatu (Qatar Multi-Purpose Centre).
 - **Completed:** Phases 0–5, visual overhaul, requested follow-up features, and go-live preparation through G.1 implementation. The live Supabase project already contains the school's data; there is no separate production database.
-- **Latest:** On 2026-12-21, added an owner-only display preference (Owner/Staff) without changing actual roles or permissions. Ustaz Usamatu Sani Nadede is set to display Staff. The additive column migration is applied to live Supabase; the app code is not deployed.
+- **Latest:** On 2026-12-21, added the school's history and leadership portraits to the About page in English and Arabic; these app changes are not deployed. Also added an owner-only display preference (Owner/Staff) without changing actual roles or permissions. Ustaz Usamatu Sani Nadede is set to display Staff. The additive column migration is applied to live Supabase; that app code is not deployed.
 - **Previous update:** On 2026-12-20, Next.js and `eslint-config-next` were upgraded to 16.5.3 and `npm audit fix` cleared all reported vulnerabilities. Typecheck, lint, 78 tests, and production build passed. Commit `01a2402` was merged to `main` in PR #1 (`ebbc950`). Live smoke checks passed for `/`, `/about`, `/news`, `/gallery`, `/ar`, and `/health`.
 - **Earlier blank-site incident:** Netlify logged `NEXT_STATIC_GEN_BAILOUT` for `/[lang]`; local builds and page checks did not reproduce it. The cause is unconfirmed; neither the news post nor its cover is a proven cause.
 - **Next task: F.3 Go-live** — first create the real academic year before recording school activity. The live `2026` and `2027` years are test years, not the real academic year.
@@ -69,6 +69,8 @@ Read this file and the relevant SPEC/ARCHITECTURE/SCHEMA sections. Work on the n
 - [x] **X.10:** Upgraded Next.js and `eslint-config-next` 16.4.2 → 16.5.3 and cleared the audit findings; merged to `main`.
 - [x] Public news cards on `/news` and the homepage link across the full tile, including cover images; keyboard focus is visible.
 - [x] Owner display preference: owners may show the badge as Owner or Staff from My account; any owner can update another owner's preference from the account card. Real roles, privileges, and audit classification are unchanged.
+- [x] Added the school's supplied three-part history to the English and Arabic About page.
+- [x] Added Director and Principal portrait cards to the English and Arabic About page using the supplied images, with smaller circular frames and gold borders.
 
 ## Remaining work
 
@@ -89,7 +91,7 @@ Read this file and the relevant SPEC/ARCHITECTURE/SCHEMA sections. Work on the n
 - **Domain:** Keep `qatar-islamiyya.netlify.app` for now. If the school later gets a domain, follow the domain checklist in ARCHITECTURE §9 and update the site URL, Auth, sitemap, and Search Console.
 
 ## Pending from the school / owner
-- Approve About history, leadership, vision and mission copy.
+- Vision and mission wording is acceptable for now.
 - Provide bank account details and the director's signature image.
 - Confirm whether Barnamaj has an exam pass mark.
 - Confirm school days/times; the admissions and programs content currently disagree.
@@ -99,4 +101,6 @@ Read this file and the relevant SPEC/ARCHITECTURE/SCHEMA sections. Work on the n
 - Set up the school's Google Business Profile (Maps listing).
 
 ## Recent notes
+- **2026-12-21:** Added Director and Principal portrait cards in English and Arabic, using the supplied originals with CSS-controlled upper-body framing in smaller circular tiles with gold borders.
+- **2026-12-21:** Added the school's supplied English and Arabic history to the About page; vision and mission wording is acceptable for now.
 - **2026-12-20:** Security update and audit fixes passed typecheck, lint, 78 tests and production build; PR #1 was merged. Live public routes returned 200 and the recent news post rendered. The original Netlify failure remains unexplained; the post content and cover have not been established as its cause.
