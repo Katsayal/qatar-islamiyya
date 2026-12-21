@@ -38,32 +38,38 @@ async function NewsList({ lang }: { lang: Lang }) {
     <ul className="grid gap-4 md:grid-cols-2">
       {posts.map((p, i) => (
         <li key={p.id} className="overflow-hidden rounded-xl border bg-card shadow-sm">
-          {p.cover_path && (
-            <Image
-              src={siteImageUrl(p.cover_path)}
-              alt=""
-              width={640}
-              height={360}
-              sizes="(min-width: 768px) 432px, 100vw"
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              className="aspect-video w-full object-cover"
-            />
-          )}
-          <div className="p-4">
-            <p lang={p.lang} dir={p.lang === "ar" ? "rtl" : "ltr"}>
-              <Link href={href(lang, `/news/${p.id}`)} className="font-semibold hover:text-primary">
-                {p.title}
-              </Link>
-            </p>
-            <div className="mt-1 flex flex-wrap items-end gap-1 text-xs text-muted-foreground">
-              <DualDate iso={lagosDate(p.published_at!)} offsets={hijri} lang={lang} style="medium" className="font-medium text-foreground" />
-              <PostLangLabel postLang={p.lang} lang={lang} />
+          <Link
+            href={href(lang, `/news/${p.id}`)}
+            aria-label={p.title}
+            className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          >
+            {p.cover_path && (
+              <Image
+                src={siteImageUrl(p.cover_path)}
+                alt=""
+                width={640}
+                height={360}
+                sizes="(min-width: 768px) 432px, 100vw"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                className="aspect-video w-full object-cover"
+              />
+            )}
+            <div className="p-4">
+              <p lang={p.lang} dir={p.lang === "ar" ? "rtl" : "ltr"}>
+                <span className="font-semibold group-hover:text-primary group-focus-visible:text-primary">
+                  {p.title}
+                </span>
+              </p>
+              <div className="mt-1 flex flex-wrap items-end gap-1 text-xs text-muted-foreground">
+                <DualDate iso={lagosDate(p.published_at!)} offsets={hijri} lang={lang} style="medium" className="font-medium text-foreground" />
+                <PostLangLabel postLang={p.lang} lang={lang} />
+              </div>
+              <p lang={p.lang} dir={p.lang === "ar" ? "rtl" : "ltr"} className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+                {p.body}
+              </p>
             </div>
-            <p lang={p.lang} dir={p.lang === "ar" ? "rtl" : "ltr"} className="mt-2 line-clamp-3 text-sm text-muted-foreground">
-              {p.body}
-            </p>
-          </div>
+          </Link>
         </li>
       ))}
     </ul>

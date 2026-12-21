@@ -10,7 +10,7 @@
 - **Earlier blank-site incident:** Netlify logged `NEXT_STATIC_GEN_BAILOUT` for `/[lang]`; local builds and page checks did not reproduce it. The cause is unconfirmed; neither the news post nor its cover is a proven cause.
 - **Next task: F.3 Go-live** — first create the real academic year before recording school activity. The live `2026` and `2027` years are test years, not the real academic year.
 - **Tracked separately:** G.1 still needs owner action in Search Console. X.9 (some root-level dotted URLs return 500 on Netlify) is investigated but unresolved; real pages work and no data leak was found.
-- **Last updated:** 2026-12-20
+- **Last updated:** 2026-12-21
 
 ## Working prompt
 Read this file and the relevant SPEC/ARCHITECTURE/SCHEMA sections. Work on the next task identified above, follow `CLAUDE.md`, then run the relevant checks and update the docs. Commit only with the owner's approval.
@@ -66,6 +66,7 @@ Read this file and the relevant SPEC/ARCHITECTURE/SCHEMA sections. Work on the n
 - [x] **P.2:** Teachers and staff can update their own phone number without changing their role or other profile fields.
 - [x] **X.8:** Upgraded Next.js 16.4.0 → 16.4.2; superseded by X.10.
 - [x] **X.10:** Upgraded Next.js and `eslint-config-next` 16.4.2 → 16.5.3 and cleared the audit findings; merged to `main`.
+- [x] Public news cards on `/news` and the homepage link across the full tile, including cover images; keyboard focus is visible.
 
 ## Remaining work
 

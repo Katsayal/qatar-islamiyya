@@ -28,27 +28,33 @@ export async function LatestNews({ lang }: { lang: Lang }) {
     <ul className="mt-6 grid gap-4 md:grid-cols-3">
       {posts.map((p) => (
         <li key={p.id} className="overflow-hidden rounded-xl border bg-card shadow-sm">
-          {p.cover_path && (
-            <Image
-              src={siteImageUrl(p.cover_path)}
-              alt=""
-              width={640}
-              height={360}
-              sizes="(min-width: 768px) 320px, 100vw"
-              className="aspect-video w-full object-cover"
-            />
-          )}
-          <div className="p-4">
-            <p lang={p.lang} dir={p.lang === "ar" ? "rtl" : "ltr"}>
-              <Link href={href(lang, `/news/${p.id}`)} className="font-semibold hover:text-primary">
-                {p.title}
-              </Link>
-            </p>
-            <div className="mt-1 flex flex-wrap items-end gap-1 text-xs text-muted-foreground">
-              <DualDate iso={lagosDate(p.published_at!)} offsets={hijri} lang={lang} style="medium" className="font-medium text-foreground" />
-              <PostLangLabel postLang={p.lang} lang={lang} />
+          <Link
+            href={href(lang, `/news/${p.id}`)}
+            aria-label={p.title}
+            className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          >
+            {p.cover_path && (
+              <Image
+                src={siteImageUrl(p.cover_path)}
+                alt=""
+                width={640}
+                height={360}
+                sizes="(min-width: 768px) 320px, 100vw"
+                className="aspect-video w-full object-cover"
+              />
+            )}
+            <div className="p-4">
+              <p lang={p.lang} dir={p.lang === "ar" ? "rtl" : "ltr"}>
+                <span className="font-semibold group-hover:text-primary group-focus-visible:text-primary">
+                  {p.title}
+                </span>
+              </p>
+              <div className="mt-1 flex flex-wrap items-end gap-1 text-xs text-muted-foreground">
+                <DualDate iso={lagosDate(p.published_at!)} offsets={hijri} lang={lang} style="medium" className="font-medium text-foreground" />
+                <PostLangLabel postLang={p.lang} lang={lang} />
+              </div>
             </div>
-          </div>
+          </Link>
         </li>
       ))}
     </ul>
