@@ -1,10 +1,12 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { big, btn } from "@/components/buttons";
 import { controlClass, Field, fileInputClass, textareaClass } from "@/components/form-parts";
+import { PostFormatToolbar } from "@/components/post-format-toolbar";
+import { PostBody } from "@/components/post-body";
 import { savePost } from "./actions";
 
 export type PostDefaults = {
@@ -21,6 +23,10 @@ const input = `${controlClass} w-full`;
 
 export function PostForm({ defaults }: { defaults: PostDefaults }) {
   const [error, formAction, pending] = useActionState(savePost, null);
+  const [body, setBody] = useState(defaults.body);
+  const [preview, setPreview] = useState(false);
+  const [language, setLanguage] = useState(defaults.lang);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   return (
     <form
@@ -43,7 +49,7 @@ export function PostForm({ defaults }: { defaults: PostDefaults }) {
           </select>
         </Field>
         <Field label="Language">
-          <select name="lang" defaultValue={defaults.lang} className={input}>
+          <select name="lang" defaultValue={defaults.lang} onChange={(event) => setLanguage(event.target.value)} className={input}>
             <option value="en">English</option>
             <option value="ha">Hausa</option>
             <option value="ar">Arabic</option>
@@ -51,11 +57,31 @@ export function PostForm({ defaults }: { defaults: PostDefaults }) {
         </Field>
       </div>
       <Field label="Text">
-        <textarea name="body" rows={12} defaultValue={defaults.body} className={textareaClass} />
+        <PostFormatToolbar textareaRef={textareaRef} body={body} onChange={setBody} />
+        <textarea
+          ref={textareaRef}
+          name="body"
+          rows={12}
+          value={body}
+          onChange={(event) => setBody(event.target.value)}
+          className={`${textareaClass} rounded-t-none`}
+        />
         <span className="text-xs font-normal text-muted-foreground">
-          Markdown: **bold**, *italic*, # Heading, - list item, [link text](https://…). A blank line starts a new paragraph.
+          Use the toolbar or Markdown. A blank line starts a new paragraph.
         </span>
       </Field>
+      <button
+        type="button"
+        className={cn(btn.secondary)}
+        onClick={() => setPreview((visible) => !visible)}
+      >
+        {preview ? "Hide preview" : "Preview"}
+      </button>
+      {preview && (
+        <div className="rounded-lg border bg-card p-4">
+          <PostBody body={body} lang={language} />
+        </div>
+      )}
       <Field label={defaults.hasCover ? "Replace cover image (optional)" : "Cover image (optional)"}>
         <input name="cover" type="file" accept="image/jpeg,image/png,image/webp" className={fileInputClass} />
         <span className="text-xs font-normal text-muted-foreground">JPG, PNG or WebP, max 2 MB.</span>

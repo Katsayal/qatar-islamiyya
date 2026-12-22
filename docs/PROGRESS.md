@@ -5,6 +5,7 @@
 
 ## Current status
 - **Project:** Public English/Arabic website and staff, teacher, and student portals for Madrasatu Hajiya Hindatu (Qatar Multi-Purpose Centre).
+- **Latest feature:** On 2026-12-22, added a Markdown toolbar for bold, italic, headings, bullet/numbered lists and links, with live preview. Typecheck, lint, tests and production build pass.
 - **Completed:** Phases 0–5, visual overhaul, requested follow-up features, and go-live preparation through G.1 implementation. The live Supabase project already contains the school's data; there is no separate production database.
 - **Latest:** On 2026-12-21, added the school's history and leadership portraits to the About page in English and Arabic; these app changes are not deployed. Also added an owner-only display preference (Owner/Staff) without changing actual roles or permissions. Ustaz Usamatu Sani Nadede is set to display Staff. The additive column migration is applied to live Supabase; that app code is not deployed.
 - **Previous update:** On 2026-12-20, Next.js and `eslint-config-next` were upgraded to 16.5.3 and `npm audit fix` cleared all reported vulnerabilities. Typecheck, lint, 78 tests, and production build passed. Commit `01a2402` was merged to `main` in PR #1 (`ebbc950`). Live smoke checks passed for `/`, `/about`, `/news`, `/gallery`, `/ar`, and `/health`.
